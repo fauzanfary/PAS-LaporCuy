@@ -160,7 +160,7 @@ Source memenuhi pemeriksaan sintaks yang dijalankan; tujuh ID test case lulus pa
 
 ### 6.1 Git dan konfigurasi
 
-Riwayat proyek memiliki tiga commit fitur yang tercatat sebelum artefak paket ini. Daftar SHA/subject dan cara verifikasi ada pada [Bukti Git](../07_GIT_EVIDENCE/Git_dan_Kontribusi.md). Verifikasi nama author, tanggal, serta kontribusi pribadi sebelum laporan final.
+Riwayat proyek mencakup tiga commit fitur terdahulu, satu commit penyempurnaan kode, dan satu commit paket dokumentasi. Daftar SHA/author/subject serta catatan integritas kontribusi ada pada [Bukti Git](../07_GIT_EVIDENCE/Git_dan_Kontribusi.md). Verifikasi pemahaman dan kontribusi pribadi sebelum laporan final.
 
 ### 6.2 Manajemen risiko
 
