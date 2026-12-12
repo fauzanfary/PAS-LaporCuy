@@ -90,33 +90,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
-<div class="navbar">
-    <strong>LaporWarga Tarakan</strong>
-    <a href="dashboard.php">Kembali ke Dashboard</a>
-</div>
-<div class="container">
-    <h2>Buat Pengaduan Baru</h2>
-    <?php if ($error): ?>
-        <div class="alert-error"><?= e($error) ?></div>
-    <?php endif; ?>
-    <form method="POST" enctype="multipart/form-data">
-        <label>Judul Pengaduan</label>
-        <input type="text" name="judul" required value="<?= e($_POST['judul'] ?? '') ?>">
-        <label>Kategori</label>
-        <select name="category_id" required>
-            <option value="">-- Pilih Kategori --</option>
-            <?php foreach ($categories as $cat): ?>
-                <option value="<?= (int) $cat['id'] ?>" <?= (isset($_POST['category_id']) && (int) $_POST['category_id'] === (int) $cat['id']) ? 'selected' : '' ?>><?= e($cat['nama_kategori']) ?></option>
-            <?php endforeach; ?>
-        </select>
-        <label>Lokasi Kejadian</label>
-        <input type="text" name="lokasi" required value="<?= e($_POST['lokasi'] ?? '') ?>">
-        <label>Deskripsi Lengkap</label>
-        <textarea name="deskripsi" rows="4" required><?= e($_POST['deskripsi'] ?? '') ?></textarea>
-        <label>Lampiran Foto Bukti (Opsional, JPG/PNG, Maks 2 MB)</label>
-        <input type="file" name="foto" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
-        <button type="submit">Kirim Pengaduan</button>
-    </form>
+<div class="app-shell">
+<header class="app-header">
+    <a class="app-brand" href="dashboard.php"><span class="app-brand-mark">LW</span><span><strong>LaporWarga</strong><small>Tarakan · Portal Warga</small></span></a>
+    <a class="app-logout" href="dashboard.php">← Kembali ke pengaduan</a>
+</header>
+<main class="app-main app-main-narrow">
+    <section class="app-page-heading"><div><p class="app-eyebrow">LAPORAN BARU</p><h1>Buat Pengaduan</h1><p>Jelaskan masalah dengan lengkap agar petugas dapat menindaklanjuti.</p></div></section>
+    <section class="app-panel app-form-panel">
+        <?php if ($error): ?><div class="alert-error" role="alert"><?= e($error) ?></div><?php endif; ?>
+        <form method="POST" enctype="multipart/form-data" class="app-form">
+            <div class="app-form-section"><h2>Informasi Pengaduan</h2><p>Kolom bertanda wajib harus diisi.</p></div>
+            <label for="judul">Judul Pengaduan <span class="app-required">*</span></label>
+            <input id="judul" type="text" name="judul" required maxlength="150" value="<?= e($_POST['judul'] ?? '') ?>" placeholder="Contoh: Lampu jalan mati di sekitar rumah">
+            <label for="category_id">Kategori <span class="app-required">*</span></label>
+            <select id="category_id" name="category_id" required>
+                <option value="">Pilih kategori pengaduan</option>
+                <?php foreach ($categories as $cat): ?>
+                    <option value="<?= (int) $cat['id'] ?>" <?= (isset($_POST['category_id']) && (int) $_POST['category_id'] === (int) $cat['id']) ? 'selected' : '' ?>><?= e($cat['nama_kategori']) ?></option>
+                <?php endforeach; ?>
+            </select>
+            <label for="lokasi">Lokasi Kejadian <span class="app-required">*</span></label>
+            <input id="lokasi" type="text" name="lokasi" required maxlength="255" value="<?= e($_POST['lokasi'] ?? '') ?>" placeholder="Nama jalan, RT/RW, atau patokan lokasi">
+            <label for="deskripsi">Deskripsi Lengkap <span class="app-required">*</span></label>
+            <textarea id="deskripsi" name="deskripsi" rows="5" required placeholder="Ceritakan kejadian, waktu, dan dampaknya..."><?= e($_POST['deskripsi'] ?? '') ?></textarea>
+            <label for="foto">Foto Bukti <span class="app-optional">Opsional</span></label>
+            <div class="app-upload-field"><input id="foto" type="file" name="foto" accept=".jpg,.jpeg,.png,image/jpeg,image/png"><small>Format JPG atau PNG, ukuran maksimal 2 MB.</small></div>
+            <div class="app-form-actions"><a class="app-secondary-link" href="dashboard.php">Batal</a><button type="submit" class="app-button">Kirim Pengaduan <span aria-hidden="true">→</span></button></div>
+        </form>
+    </section>
+    <footer class="app-footer">Informasi laporan digunakan untuk keperluan tindak lanjut pengaduan.</footer>
+</main>
 </div>
 </body>
 </html>

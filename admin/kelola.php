@@ -58,66 +58,66 @@ $users = $pdo->query('SELECT id, nama, username, role, rt_rw, created_at FROM us
     <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
-<div class="navbar">
-    <strong>LaporWarga Tarakan (Admin)</strong>
-    <a href="dashboard.php">Kembali ke Dashboard</a>
-</div>
-<div class="container">
-    <?php if ($error): ?><div class="alert-error"><?= e($error) ?></div><?php endif; ?>
-    <?php if ($success): ?><div class="alert-success"><?= e($success) ?></div><?php endif; ?>
+<div class="app-shell">
+<header class="app-header">
+    <a class="app-brand" href="dashboard.php"><span class="app-brand-mark">LW</span><span><strong>LaporWarga</strong><small>Tarakan · Panel Admin</small></span></a>
+    <a class="app-logout" href="dashboard.php">← Kembali ke dashboard</a>
+</header>
+<main class="app-main">
+    <section class="app-page-heading"><div><p class="app-eyebrow">PENGATURAN SISTEM</p><h1>Kelola Data</h1><p>Atur kategori pengaduan dan akun pengguna aplikasi.</p></div></section>
+    <?php if ($error): ?><div class="alert-error" role="alert"><?= e($error) ?></div><?php endif; ?>
+    <?php if ($success): ?><div class="alert-success" role="status"><?= e($success) ?></div><?php endif; ?>
 
-    <h2>Kelola Kategori</h2>
-    <form method="POST">
-        <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
-        <input type="hidden" name="action" value="add_category">
-        <label>Nama Kategori</label>
-        <input type="text" name="nama_kategori" required>
-        <button type="submit">Tambah Kategori</button>
-    </form>
-    <table>
-        <thead><tr><th>ID</th><th>Nama Kategori</th></tr></thead>
-        <tbody>
-        <?php foreach ($categories as $category): ?>
-            <tr><td><?= (int) $category['id'] ?></td><td><?= e($category['nama_kategori']) ?></td></tr>
-        <?php endforeach; ?>
-        </tbody>
-    </table>
+    <div class="app-management-grid">
+        <section class="app-panel app-form-panel">
+            <div class="app-panel-heading"><div><h2>Kategori Pengaduan</h2><p><?= count($categories) ?> kategori tersedia.</p></div></div>
+            <form method="POST" class="app-form app-inline-form">
+                <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
+                <input type="hidden" name="action" value="add_category">
+                <label for="nama_kategori">Tambah kategori</label>
+                <div class="app-inline-fields"><input id="nama_kategori" type="text" name="nama_kategori" required maxlength="100" placeholder="Contoh: Penerangan Jalan"><button type="submit" class="app-button">Tambah</button></div>
+            </form>
+            <div class="app-category-list">
+                <?php foreach ($categories as $category): ?>
+                    <div class="app-category-item"><span class="app-category-dot" aria-hidden="true"></span><span><?= e($category['nama_kategori']) ?></span></div>
+                <?php endforeach; ?>
+                <?php if (!$categories): ?><p class="app-muted">Belum ada kategori.</p><?php endif; ?>
+            </div>
+        </section>
 
-    <h2>Tambah Pengguna</h2>
-    <form method="POST">
-        <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
-        <input type="hidden" name="action" value="add_user">
-        <label>Nama</label>
-        <input type="text" name="nama" required>
-        <label>Username</label>
-        <input type="text" name="username" required>
-        <label>Password</label>
-        <input type="password" name="password" minlength="6" required>
-        <label>Role</label>
-        <select name="role" required>
-            <option value="warga">Warga</option>
-            <option value="petugas">Petugas</option>
-            <option value="admin">Admin</option>
-        </select>
-        <label>RT/RW</label>
-        <input type="text" name="rt_rw">
-        <button type="submit">Tambah Pengguna</button>
-    </form>
+        <section class="app-panel app-form-panel">
+            <div class="app-panel-heading"><div><h2>Tambah Pengguna</h2><p>Buat akun baru untuk warga, petugas, atau admin.</p></div></div>
+            <form method="POST" class="app-form">
+                <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
+                <input type="hidden" name="action" value="add_user">
+                <label for="nama">Nama Lengkap</label>
+                <input id="nama" type="text" name="nama" required maxlength="100" placeholder="Nama pengguna">
+                <div class="app-field-row">
+                    <div><label for="username">Username</label><input id="username" type="text" name="username" required maxlength="50" autocomplete="off"></div>
+                    <div><label for="password">Password</label><input id="password" type="password" name="password" minlength="6" required autocomplete="new-password"></div>
+                </div>
+                <div class="app-field-row">
+                    <div><label for="role">Role</label><select id="role" name="role" required><option value="warga">Warga</option><option value="petugas">Petugas</option><option value="admin">Admin</option></select></div>
+                    <div><label for="rt_rw">RT/RW <span class="app-optional">Opsional</span></label><input id="rt_rw" type="text" name="rt_rw" maxlength="50" placeholder="Contoh: RT 15 / RW 03"></div>
+                </div>
+                <div class="app-form-actions"><button type="submit" class="app-button">Tambah Pengguna</button></div>
+            </form>
+        </section>
+    </div>
 
-    <h2>Daftar Pengguna</h2>
-    <table>
-        <thead><tr><th>Nama</th><th>Username</th><th>Role</th><th>RT/RW</th></tr></thead>
-        <tbody>
-        <?php foreach ($users as $user): ?>
-            <tr>
-                <td><?= e($user['nama']) ?></td>
-                <td><?= e($user['username']) ?></td>
-                <td><?= e($user['role']) ?></td>
-                <td><?= e($user['rt_rw'] ?? '-') ?></td>
-            </tr>
-        <?php endforeach; ?>
-        </tbody>
-    </table>
+    <section class="app-panel app-management-users">
+        <div class="app-panel-heading"><div><h2>Daftar Pengguna</h2><p><?= count($users) ?> akun terdaftar.</p></div></div>
+        <div class="app-table-wrap"><table class="app-table">
+            <thead><tr><th scope="col">Nama</th><th scope="col">Username</th><th scope="col">Role</th><th scope="col">RT/RW</th></tr></thead>
+            <tbody>
+            <?php foreach ($users as $user): ?>
+                <tr><td><strong class="app-table-title"><?= e($user['nama']) ?></strong></td><td><?= e($user['username']) ?></td><td><span class="app-role"><?= e(ucfirst($user['role'])) ?></span></td><td><?= e($user['rt_rw'] ?? '-') ?></td></tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table></div>
+    </section>
+    <footer class="app-footer">Akun pengguna dibuat oleh administrator sistem.</footer>
+</main>
 </div>
 </body>
 </html>

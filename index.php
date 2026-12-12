@@ -36,19 +36,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<div class="card-login">
-    <h2>LaporWarga Tarakan</h2>
-    <p style="font-size:13px;color:#555;">Sistem Pengaduan &amp; Tindak Lanjut Warga</p>
-    <?php if ($error): ?>
-        <div class="alert-error"><?= e($error) ?></div>
-    <?php endif; ?>
-    <form method="POST">
-        <label>Username</label>
-        <input type="text" name="username" required autofocus value="<?= e($_POST['username'] ?? '') ?>">
-        <label>Password</label>
-        <input type="password" name="password" required>
-        <button type="submit" style="width:100%;">Masuk</button>
-    </form>
-</div>
+<main class="login-page">
+    <section class="login-card">
+        <div class="login-intro">
+            <span class="login-mark" aria-hidden="true">LW</span>
+            <p class="login-kicker">LAYANAN WARGA TARAKAN</p>
+            <h1>LaporWarga</h1>
+            <p class="login-description">Sampaikan pengaduan dengan mudah, pantau prosesnya, dan lihat tindak lanjutnya secara transparan.</p>
+            <div class="login-promise"><span aria-hidden="true">✓</span> Setiap laporan memiliki nomor tiket dan riwayat.</div>
+        </div>
+        <div class="login-form-panel">
+            <p class="login-form-kicker">SELAMAT DATANG</p>
+            <h2>Masuk ke akun Anda</h2>
+            <p class="login-form-copy">Gunakan username dan password yang telah terdaftar.</p>
+            <?php if ($error): ?>
+                <div class="alert-error" role="alert"><?= e($error) ?></div>
+            <?php endif; ?>
+            <form method="POST" class="app-form login-form">
+                <label for="username">Username</label>
+                <input id="username" type="text" name="username" autocomplete="username" required autofocus value="<?= e($_POST['username'] ?? '') ?>" placeholder="Masukkan username">
+                <label for="password">Password</label>
+                <input id="password" type="password" name="password" autocomplete="current-password" required placeholder="Masukkan password">
+                <button type="submit" class="app-button login-submit">Masuk ke Dashboard <span aria-hidden="true">→</span></button>
+            </form>
+            <p class="login-footnote">LaporWarga Tarakan <span>·</span> Sistem Pengaduan dan Tindak Lanjut Masyarakat</p>
+        </div>
+    </section>
+</main>
 </body>
 </html>
