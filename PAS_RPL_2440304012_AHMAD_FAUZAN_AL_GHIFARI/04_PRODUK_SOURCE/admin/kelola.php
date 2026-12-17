@@ -7,7 +7,7 @@ $error = '';
 $success = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    verify_csrf();
+    verify_csrf_token();
     $action = $_POST['action'] ?? '';
 
     if ($action === 'add_category') {
@@ -54,13 +54,13 @@ $users = $pdo->query('SELECT id, nama, username, role, rt_rw, created_at FROM us
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Kelola Data - LaporWarga Tarakan</title>
+    <title>Kelola Data - LaporCuy Tarakan</title>
     <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 <div class="app-shell">
 <header class="app-header">
-    <a class="app-brand" href="dashboard.php"><span class="app-brand-mark">LW</span><span><strong>LaporWarga</strong><small>Tarakan · Panel Admin</small></span></a>
+    <a class="app-brand" href="dashboard.php" aria-label="LaporCuy, dashboard admin"><img class="app-logo" src="../assets/img/logo-laporcuy-light.png" alt="LaporCuy"></a>
     <a class="app-logout" href="dashboard.php">← Kembali ke dashboard</a>
 </header>
 <main class="app-main">
@@ -72,7 +72,7 @@ $users = $pdo->query('SELECT id, nama, username, role, rt_rw, created_at FROM us
         <section class="app-panel app-form-panel">
             <div class="app-panel-heading"><div><h2>Kategori Pengaduan</h2><p><?= count($categories) ?> kategori tersedia.</p></div></div>
             <form method="POST" class="app-form app-inline-form">
-                <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
+                <input type="hidden" name="csrf_token" value="<?= e(generate_csrf_token()) ?>">
                 <input type="hidden" name="action" value="add_category">
                 <label for="nama_kategori">Tambah kategori</label>
                 <div class="app-inline-fields"><input id="nama_kategori" type="text" name="nama_kategori" required maxlength="100" placeholder="Contoh: Penerangan Jalan"><button type="submit" class="app-button">Tambah</button></div>
@@ -88,7 +88,7 @@ $users = $pdo->query('SELECT id, nama, username, role, rt_rw, created_at FROM us
         <section class="app-panel app-form-panel">
             <div class="app-panel-heading"><div><h2>Tambah Pengguna</h2><p>Buat akun baru untuk warga, petugas, atau admin.</p></div></div>
             <form method="POST" class="app-form">
-                <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
+                <input type="hidden" name="csrf_token" value="<?= e(generate_csrf_token()) ?>">
                 <input type="hidden" name="action" value="add_user">
                 <label for="nama">Nama Lengkap</label>
                 <input id="nama" type="text" name="nama" required maxlength="100" placeholder="Nama pengguna">

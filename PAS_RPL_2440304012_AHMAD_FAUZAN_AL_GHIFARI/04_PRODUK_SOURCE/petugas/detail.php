@@ -7,7 +7,7 @@ $id = (int) ($_GET['id'] ?? 0);
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    verify_csrf();
+    verify_csrf_token();
     if (($_POST['action'] ?? '') !== 'update_status') {
         http_response_code(400);
         die('Aksi tidak dikenali.');
@@ -24,30 +24,48 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($status === 'Ditolak' && $catatan === '') {
         $error = 'Catatan alasan wajib diisi untuk menolak pengaduan.';
     } else {
-        $pdo->beginTransaction();
-        $check = $pdo->prepare('SELECT petugas_id, status FROM complaints WHERE id = ? FOR UPDATE');
-        $check->execute([$id]);
-        $complaint = $check->fetch();
+        try {
+            $pdo->beginTransaction();
+            $check = $pdo->prepare('SELECT petugas_id, status FROM complaints WHERE id = ? FOR UPDATE');
+            $check->execute([$id]);
+            $complaint = $check->fetch();
 
-        if (!$complaint) {
-            $pdo->rollBack();
-            http_response_code(404);
-            die('Pengaduan tidak ditemukan.');
-        } elseif ((int) $complaint['petugas_id'] !== (int) $_SESSION['user']['id']) {
-            $pdo->rollBack();
-            http_response_code(403);
-            die('Anda tidak ditugaskan untuk menangani pengaduan ini.');
-        } elseif ($complaint['status'] !== 'Diproses') {
-            $pdo->rollBack();
-            $error = 'Pengaduan yang sudah ditutup tidak dapat diubah.';
-        } else {
-            $update = $pdo->prepare('UPDATE complaints SET status = ?, tanggapan_akhir = ? WHERE id = ?');
-            $update->execute([$status, $tanggapan !== '' ? $tanggapan : null, $id]);
-            $log = $pdo->prepare('INSERT INTO complaint_logs (complaint_id, user_id, status_baru, catatan) VALUES (?, ?, ?, ?)');
-            $log->execute([$id, $_SESSION['user']['id'], $status, $catatan !== '' ? $catatan : $tanggapan]);
-            $pdo->commit();
-            header('Location: detail.php?id=' . $id . '&sukses=Status pengaduan berhasil diperbarui');
-            exit;
+            if (!$complaint) {
+                $pdo->rollBack();
+                http_response_code(404);
+                die('Pengaduan tidak ditemukan.');
+            } elseif ((int) $complaint['petugas_id'] !== (int) $_SESSION['user']['id']) {
+                $pdo->rollBack();
+                http_response_code(403);
+                die('Anda tidak ditugaskan untuk menangani pengaduan ini.');
+            } elseif ($complaint['status'] !== 'Diproses') {
+                $pdo->rollBack();
+                $error = 'Pengaduan yang sudah ditutup tidak dapat diubah.';
+            } else {
+                $update = $pdo->prepare("
+                    UPDATE complaints
+                    SET status = ?, tanggapan_akhir = ?
+                    WHERE id = ? AND petugas_id = ? AND status = 'Diproses'
+                ");
+                $update->execute([$status, $tanggapan !== '' ? $tanggapan : null, $id, $_SESSION['user']['id']]);
+
+                if ($update->rowCount() !== 1) {
+                    $pdo->rollBack();
+                    header('Location: dashboard.php?error=' . urlencode('Tiket sudah dialihkan ke petugas lain atau sudah ditutup. Muat ulang daftar tugas.'));
+                    exit;
+                }
+
+                $log = $pdo->prepare('INSERT INTO complaint_logs (complaint_id, user_id, status_baru, catatan) VALUES (?, ?, ?, ?)');
+                $log->execute([$id, $_SESSION['user']['id'], $status, $catatan !== '' ? $catatan : $tanggapan]);
+                $pdo->commit();
+                header('Location: detail.php?id=' . $id . '&sukses=Status pengaduan berhasil diperbarui');
+                exit;
+            }
+        } catch (Throwable $exception) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            throw $exception;
         }
     }
 }
@@ -84,13 +102,13 @@ $riwayat = $logs->fetchAll();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Kelola Pengaduan - <?= e($data['nomor_tiket']) ?></title>
+    <title>Detail Pengaduan <?= e($data['nomor_tiket']) ?> - LaporCuy</title>
     <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 <div class="app-shell">
 <header class="app-header">
-    <a class="app-brand" href="dashboard.php"><span class="app-brand-mark">LW</span><span><strong>LaporWarga</strong><small>Tarakan · Panel Petugas</small></span></a>
+    <a class="app-brand" href="dashboard.php" aria-label="LaporCuy, panel petugas"><img class="app-logo" src="../assets/img/logo-laporcuy-light.png" alt="LaporCuy"></a>
     <a class="app-logout" href="dashboard.php">← Kembali ke daftar</a>
 </header>
 <main class="app-main app-main-narrow">
@@ -115,7 +133,7 @@ $riwayat = $logs->fetchAll();
         <section class="app-panel app-form-panel">
             <div class="app-panel-heading"><div><h2>Perbarui Tindak Lanjut</h2><p>Catat status terbaru dan tanggapan resmi untuk warga.</p></div></div>
             <form method="POST" class="app-form">
-                <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
+                <input type="hidden" name="csrf_token" value="<?= e(generate_csrf_token()) ?>">
                 <input type="hidden" name="action" value="update_status">
                 <label for="status">Status Baru</label>
                 <select id="status" name="status" required>

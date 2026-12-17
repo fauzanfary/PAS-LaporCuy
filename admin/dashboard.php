@@ -7,7 +7,7 @@ $error = '';
 $success = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    verify_csrf();
+    verify_csrf_token();
     if (($_POST['action'] ?? '') !== 'assign_petugas') {
         http_response_code(400);
         die('Aksi tidak dikenali.');
@@ -18,35 +18,42 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($complaintId < 1 || $petugasId < 1) {
         $error = 'Pilih pengaduan dan akun petugas yang valid.';
     } else {
-        $pdo->beginTransaction();
-        $complaintStmt = $pdo->prepare('SELECT id, status FROM complaints WHERE id = ? FOR UPDATE');
-        $complaintStmt->execute([$complaintId]);
-        $complaint = $complaintStmt->fetch();
+        try {
+            $pdo->beginTransaction();
+            $complaintStmt = $pdo->prepare('SELECT id, status FROM complaints WHERE id = ? FOR UPDATE');
+            $complaintStmt->execute([$complaintId]);
+            $complaint = $complaintStmt->fetch();
 
-        $petugasStmt = $pdo->prepare("SELECT id, nama FROM users WHERE id = ? AND role = 'petugas'");
-        $petugasStmt->execute([$petugasId]);
-        $petugas = $petugasStmt->fetch();
+            $petugasStmt = $pdo->prepare("SELECT id, nama FROM users WHERE id = ? AND role = 'petugas'");
+            $petugasStmt->execute([$petugasId]);
+            $petugas = $petugasStmt->fetch();
 
-        if (!$complaint) {
-            $pdo->rollBack();
-            $error = 'Pengaduan tidak ditemukan.';
-        } elseif (!$petugas) {
-            $pdo->rollBack();
-            $error = 'Akun petugas yang dipilih tidak valid.';
-        } elseif (!in_array($complaint['status'], ['Diajukan', 'Diproses'], true)) {
-            $pdo->rollBack();
-            $error = 'Pengaduan yang sudah selesai atau ditolak tidak dapat ditugaskan ulang.';
-        } else {
-            $newStatus = $complaint['status'] === 'Diajukan' ? 'Diproses' : $complaint['status'];
-            $update = $pdo->prepare('UPDATE complaints SET petugas_id = ?, status = ? WHERE id = ?');
-            $update->execute([$petugasId, $newStatus, $complaintId]);
+            if (!$complaint) {
+                $pdo->rollBack();
+                $error = 'Pengaduan tidak ditemukan.';
+            } elseif (!$petugas) {
+                $pdo->rollBack();
+                $error = 'Akun petugas yang dipilih tidak valid.';
+            } elseif (!in_array($complaint['status'], ['Diajukan', 'Diproses'], true)) {
+                $pdo->rollBack();
+                $error = 'Pengaduan yang sudah selesai atau ditolak tidak dapat ditugaskan ulang.';
+            } else {
+                $newStatus = $complaint['status'] === 'Diajukan' ? 'Diproses' : $complaint['status'];
+                $update = $pdo->prepare('UPDATE complaints SET petugas_id = ?, status = ? WHERE id = ?');
+                $update->execute([$petugasId, $newStatus, $complaintId]);
 
-            $note = 'Admin menugaskan pengaduan kepada ' . $petugas['nama'] . '.';
-            $log = $pdo->prepare('INSERT INTO complaint_logs (complaint_id, user_id, status_baru, catatan) VALUES (?, ?, ?, ?)');
-            $log->execute([$complaintId, $_SESSION['user']['id'], $newStatus, $note]);
-            $pdo->commit();
+                $note = 'Admin menugaskan pengaduan kepada ' . $petugas['nama'] . '.';
+                $log = $pdo->prepare('INSERT INTO complaint_logs (complaint_id, user_id, status_baru, catatan) VALUES (?, ?, ?, ?)');
+                $log->execute([$complaintId, $_SESSION['user']['id'], $newStatus, $note]);
+                $pdo->commit();
 
-            $success = 'Pengaduan berhasil ditugaskan kepada ' . $petugas['nama'] . '.';
+                $success = 'Pengaduan berhasil ditugaskan kepada ' . $petugas['nama'] . '.';
+            }
+        } catch (Throwable $exception) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            throw $exception;
         }
     }
 }
@@ -73,23 +80,19 @@ $complaints = $pdo->query("
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Dashboard Admin - LaporWarga Tarakan</title>
+    <title>Ringkasan Pengaduan - LaporCuy Tarakan</title>
     <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 <div class="admin-shell">
     <header class="admin-topbar">
-        <a class="admin-brand" href="dashboard.php" aria-label="LaporWarga Tarakan, dashboard admin">
-            <span class="admin-brand-mark" aria-hidden="true">LW</span>
-            <span>
-                <strong>LaporWarga</strong>
-                <small>Tarakan · Panel Admin</small>
-            </span>
+        <a class="admin-brand" href="dashboard.php" aria-label="LaporCuy Tarakan, dashboard admin">
+            <img class="admin-logo" src="../assets/img/logo-laporcuy-light.png" alt="LaporCuy">
         </a>
         <div class="admin-topbar-actions">
             <span class="admin-user">
-                <span class="admin-avatar" aria-hidden="true"><?= e(strtoupper(substr($_SESSION['user']['nama'], 0, 1))) ?></span>
                 <span><small>Masuk sebagai</small><strong><?= e($_SESSION['user']['nama']) ?></strong></span>
+                <span class="admin-avatar" aria-hidden="true"><?= e(strtoupper(substr($_SESSION['user']['nama'], 0, 1))) ?></span>
             </span>
             <a class="admin-logout" href="../logout.php">Keluar</a>
         </div>
@@ -178,12 +181,13 @@ $complaints = $pdo->query("
                                 <span class="admin-category"><?= e($row['nama_kategori']) ?></span>
                                 <span class="admin-complaint-title"><?= e($row['judul']) ?></span>
                             </td>
-                            <td><?= e($row['nama_petugas'] ?? 'Belum ditugaskan') ?></td>
+                            <td><a class="admin-text-link" href="detail.php?id=<?= (int) $row['id'] ?>"><?= e($row['nama_petugas'] ?? 'Belum ditugaskan') ?></a></td>
                             <td><span class="admin-status admin-status-<?= e(strtolower($row['status'])) ?>"><?= e($row['status']) ?></span></td>
                             <td>
+                                <a class="admin-text-link" href="detail.php?id=<?= (int) $row['id'] ?>">Buka detail</a>
                                 <?php if (in_array($row['status'], ['Diajukan', 'Diproses'], true) && $petugasList): ?>
                                     <form method="POST" class="admin-assignment-form">
-                                        <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
+                                        <input type="hidden" name="csrf_token" value="<?= e(generate_csrf_token()) ?>">
                                         <input type="hidden" name="action" value="assign_petugas">
                                         <input type="hidden" name="complaint_id" value="<?= (int) $row['id'] ?>">
                                         <label class="admin-visually-hidden" for="petugas-<?= (int) $row['id'] ?>">Pilih petugas untuk <?= e($row['nomor_tiket']) ?></label>
@@ -216,7 +220,7 @@ $complaints = $pdo->query("
                 <span>Data diperbarui setiap kali halaman dimuat</span>
             </footer>
         </section>
-        <footer class="admin-page-footer">LaporWarga Tarakan <span>·</span> Sistem Pengaduan dan Tindak Lanjut Masyarakat</footer>
+        <footer class="admin-page-footer">LaporCuy Tarakan <span>·</span> Sistem Pengaduan dan Tindak Lanjut Masyarakat</footer>
     </main>
 </div>
 <script>

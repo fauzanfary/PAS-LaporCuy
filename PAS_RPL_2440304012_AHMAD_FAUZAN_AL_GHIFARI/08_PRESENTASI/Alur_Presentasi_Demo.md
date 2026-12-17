@@ -32,7 +32,7 @@ Ikuti alur 6–8 menit berikut dan sesuaikan batas waktu kelas. Data yang diguna
 
 ## Naskah slide siap dipindahkan ke PowerPoint
 
-### Slide 1 — LaporWarga Tarakan
+### Slide 1 — LaporCuy Tarakan
 
 - Sistem Pengaduan dan Tindak Lanjut Masyarakat
 - Ahmad Fauzan Al Ghifari · 2440304012

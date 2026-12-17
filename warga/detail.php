@@ -34,27 +34,30 @@ $riwayat = $logs->fetchAll();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Detail Tiket <?= e($data['nomor_tiket']) ?></title>
+    <title>Detail Tiket <?= e($data['nomor_tiket']) ?> - LaporCuy</title>
     <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 <div class="app-shell">
 <header class="app-header">
-    <a class="app-brand" href="dashboard.php"><span class="app-brand-mark">LW</span><span><strong>LaporWarga</strong><small>Tarakan · Portal Warga</small></span></a>
+    <a class="app-brand" href="dashboard.php" aria-label="LaporCuy, portal warga"><img class="app-logo" src="../assets/img/logo-laporcuy-light.png" alt="LaporCuy"></a>
     <a class="app-logout" href="dashboard.php">← Kembali ke pengaduan</a>
 </header>
 <main class="app-main app-main-narrow">
     <section class="app-page-heading app-detail-heading">
-        <div><p class="app-eyebrow">DETAIL LAPORAN</p><h1><?= e($data['judul']) ?></h1><p>Nomor tiket <span class="app-ticket"><?= e($data['nomor_tiket']) ?></span></p></div>
+        <div><p class="app-eyebrow">TINDAK LANJUT LAPORAN</p><h1><?= e($data['nomor_tiket']) ?></h1><p><?= e($data['judul']) ?></p></div>
         <span class="app-status app-status-<?= e(strtolower($data['status'])) ?>"><?= e($data['status']) ?></span>
     </section>
+    <?php if (in_array($data['status'], ['Selesai', 'Ditolak'], true)): ?>
+        <div class="alert-success app-closed-banner" role="status">Pengaduan ini telah ditutup dengan status <?= e($data['status']) ?>.</div>
+    <?php endif; ?>
     <section class="app-panel app-detail-panel">
-        <h2>Informasi Pengaduan</h2>
+        <div class="app-panel-heading"><div><h2>Informasi Laporan</h2><p>Rincian pengaduan dan penanggung jawab.</p></div></div>
         <dl class="app-detail-grid">
+            <div><dt>Nama Pelapor</dt><dd><?= e($_SESSION['user']['nama']) ?></dd></div>
             <div><dt>Kategori</dt><dd><?= e($data['nama_kategori']) ?></dd></div>
             <div><dt>Lokasi</dt><dd><?= e($data['lokasi']) ?></dd></div>
             <div><dt>Petugas</dt><dd><?= e($data['nama_petugas'] ?? 'Belum ditugaskan') ?></dd></div>
-            <div><dt>Nomor Tiket</dt><dd><?= e($data['nomor_tiket']) ?></dd></div>
         </dl>
         <div class="app-description"><h3>Deskripsi</h3><p><?= nl2br(e($data['deskripsi'])) ?></p></div>
         <?php if ($data['tanggapan_akhir']): ?>
@@ -65,7 +68,7 @@ $riwayat = $logs->fetchAll();
         <?php endif; ?>
     </section>
     <section class="app-panel app-timeline-panel">
-        <div class="app-panel-heading"><div><h2>Riwayat Tindak Lanjut</h2><p>Catatan perubahan status laporan.</p></div></div>
+        <div class="app-panel-heading"><div><h2>Kronologi Laporan</h2><p>Riwayat perubahan status dan catatan.</p></div></div>
         <div class="app-table-wrap"><table class="app-table">
             <thead><tr><th scope="col">Waktu</th><th scope="col">Status</th><th scope="col">Oleh</th><th scope="col">Catatan</th></tr></thead>
             <tbody>

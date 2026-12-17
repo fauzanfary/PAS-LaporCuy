@@ -4,7 +4,7 @@
 
 ## Draf isian — ganti semua petunjuk
 
-1. **Kontribusi pribadi.** Pada proyek LaporWarga Tarakan, kontribusi yang benar-benar saya kerjakan adalah [jelaskan modul, dokumen, pengujian, atau desain]. Bukti yang dapat saya tunjukkan adalah [commit/file/log yang benar-benar dibuat]. Saya juga menggunakan bantuan [alat/sumber yang benar] untuk [tujuan], kemudian saya memeriksa kembali [bagian yang diverifikasi].
+1. **Kontribusi pribadi.** Pada proyek LaporCuy Tarakan, kontribusi yang benar-benar saya kerjakan adalah [jelaskan modul, dokumen, pengujian, atau desain]. Bukti yang dapat saya tunjukkan adalah [commit/file/log yang benar-benar dibuat]. Saya juga menggunakan bantuan [alat/sumber yang benar] untuk [tujuan], kemudian saya memeriksa kembali [bagian yang diverifikasi].
 
 2. **Bagian tersulit.** Bagian tersulit bagi saya adalah [kejadian nyata]. Kesulitannya muncul karena [alasan yang benar]. Saya mengatasinya dengan [langkah yang benar-benar dilakukan] dan hasilnya [hasil aktual, termasuk bila belum selesai].
 

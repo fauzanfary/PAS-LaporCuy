@@ -1,32 +1,44 @@
-# LaporWarga Tarakan
+# LaporCuy Tarakan
 
-Proyek PAS Rekayasa Perangkat Lunak — Sistem Pengaduan dan Tindak Lanjut Masyarakat.
+LaporCuy Tarakan adalah aplikasi web untuk membuat dan memantau pengaduan masyarakat.
 
-## Menjalankan aplikasi lokal
+## Pengguna aplikasi
 
-1. Jalankan Apache dan MySQL melalui Laragon.
-2. Buat/import database dengan menjalankan `database.sql` melalui phpMyAdmin atau klien MySQL.
-3. Periksa kredensial koneksi di `config/db.php` dan sesuaikan dengan instalasi lokal.
-4. Dari folder proyek, jalankan `php seed_users.php` satu kali untuk membuat akun demo awal.
-5. Buka `http://localhost/laporwarga-tarakan/`. Aplikasi memakai rute dasar `/laporwarga-tarakan`.
+- **Warga** membuat pengaduan, mengunggah bukti, dan melihat status laporan.
+- **Petugas** melihat laporan yang ditugaskan dan memberi tindak lanjut.
+- **Admin** mengelola pengguna, kategori, pengaduan, dan penugasan petugas.
 
-Akun yang dibuat oleh seeder untuk demonstrasi lokal:
+## Cara menjalankan di Laragon
 
-| Peran | Username | Password awal |
+1. Salin folder `PAS_RPL_2440304012_AHMAD_FAUZAN_AL_GHIFARI/04_PRODUK_SOURCE/` ke `C:\laragon\www\laporwarga-tarakan`.
+2. Jalankan Apache dan MySQL dari Laragon.
+3. Buka phpMyAdmin, lalu impor file `database.sql`.
+4. Periksa koneksi database di `config/db.php`.
+5. Buka `http://localhost/laporwarga-tarakan/`.
+6. Jalankan `seed_users.php` satu kali untuk membuat akun demo.
+
+## Akun demo lokal
+
+| Peran | Username | Password |
 |---|---|---|
 | Admin | `admin` | `admin123` |
 | Petugas | `petugas1` | `petugas123` |
 | Warga | `warga1` | `warga123` |
 
-Ganti kredensial demo sebelum penggunaan di luar lingkungan lokal. Jangan gunakan akun contoh atau konfigurasi `root` tanpa kata sandi di server publik.
+Akun warga baru dapat dibuat melalui halaman registrasi. Akun petugas dan admin dibuat oleh admin melalui menu Kelola Data.
 
-## Struktur
+## Struktur paket PAS
 
-- `admin/`, `petugas/`, `warga/`: halaman sesuai peran.
-- `config/`: koneksi PDO.
-- `includes/`: otorisasi, CSRF, dan helper keluaran.
-- `assets/`: stylesheet.
-- `database.sql`: skema dan kategori awal.
-- `PAS_RPL_2440304012_AHMAD_FAUZAN_AL_GHIFARI/`: dokumen dan artefak pengumpulan PAS sesuai Buku Panduan PAS RPL 2026.
+- `01_LAPORAN/` — laporan dan gambar pendukung.
+- `02_REQUIREMENT/` — kebutuhan dan traceability.
+- `03_UML_ARSITEKTUR/` — diagram sistem Mermaid.
+- `04_PRODUK_SOURCE/` — source code aplikasi yang bisa dijalankan.
+- `05_TEST_EVIDENCE/` — test case dan hasil pengujian.
+- `06_RISK_MAINTENANCE/` — risiko dan change request.
+- `07_GIT_EVIDENCE/` — bukti riwayat Git.
+- `08_PRESENTASI/` — PDF presentasi dan naskah video.
+- `09_REFLEKSI/` — panduan refleksi.
 
-Lihat README paket PAS untuk indeks artefak, hasil uji, dan checklist sebelum pengumpulan. Database proyek telah diinisialisasi pada MySQL lokal; tujuh ID test case lulus untuk cakupan yang dijalankan, tiga lainnya lulus sebagian, dan lima belum diuji. Lihat laporan hasil untuk batasan; ini tidak menggantikan uji visual/browser atau seluruh test case.
+## Catatan
+
+Data akun dan data pengaduan di paket ini adalah data demo. Jangan gunakan password demo untuk server yang dibuka ke internet.

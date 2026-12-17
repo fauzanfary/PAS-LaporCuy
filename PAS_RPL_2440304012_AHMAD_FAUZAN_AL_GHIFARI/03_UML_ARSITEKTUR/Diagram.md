@@ -9,7 +9,7 @@ flowchart LR
     warga[Warga]
     petugas[Petugas]
     admin[Administrator]
-    subgraph sistem["LaporWarga Tarakan"]
+    subgraph sistem["LaporCuy Tarakan"]
         login((Login))
         buat((Buat pengaduan))
         pantau((Pantau tiket dan riwayat))

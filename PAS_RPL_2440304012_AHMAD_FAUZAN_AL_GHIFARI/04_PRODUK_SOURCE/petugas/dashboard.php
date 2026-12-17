@@ -28,17 +28,20 @@ foreach ($complaints as $complaint) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Dashboard Petugas - LaporWarga Tarakan</title>
+    <title>Dashboard Petugas - LaporCuy Tarakan</title>
     <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 <div class="app-shell">
 <header class="app-header">
-    <a class="app-brand" href="dashboard.php"><span class="app-brand-mark">LW</span><span><strong>LaporWarga</strong><small>Tarakan · Panel Petugas</small></span></a>
-    <nav class="app-header-actions" aria-label="Navigasi utama"><span class="app-welcome">Halo, <strong><?= e($_SESSION['user']['nama']) ?></strong></span><a class="app-logout" href="../logout.php">Keluar</a></nav>
+    <a class="app-brand" href="dashboard.php" aria-label="LaporCuy, panel petugas"><img class="app-logo" src="../assets/img/logo-laporcuy-light.png" alt="LaporCuy"></a>
+    <nav class="app-header-actions" aria-label="Navigasi utama"><span class="app-account"><span class="app-welcome"><small>Masuk sebagai</small><strong><?= e($_SESSION['user']['nama']) ?></strong></span><span class="app-avatar" aria-hidden="true"><?= e(strtoupper(substr($_SESSION['user']['nama'], 0, 1))) ?></span></span><a class="app-logout" href="../logout.php">Keluar</a></nav>
 </header>
 <main class="app-main">
     <section class="app-page-heading"><div><p class="app-eyebrow">RUANG KERJA PETUGAS</p><h1>Tindak Lanjut Pengaduan</h1><p>Pantau laporan yang ditugaskan kepada Anda dan perbarui hasil tindak lanjutnya.</p></div></section>
+    <?php if (isset($_GET['error'])): ?>
+        <div class="alert-error" role="alert"><?= e($_GET['error']) ?></div>
+    <?php endif; ?>
     <?php if (isset($_GET['sukses'])): ?>
         <div class="alert-success" role="status"><?= e($_GET['sukses']) ?></div>
     <?php endif; ?>

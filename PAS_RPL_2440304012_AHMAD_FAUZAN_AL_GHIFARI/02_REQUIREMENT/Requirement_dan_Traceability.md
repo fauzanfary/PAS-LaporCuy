@@ -4,7 +4,7 @@
 
 | Elemen | Isi |
 |---|---|
-| Judul | Sistem Pengaduan dan Tindak Lanjut Masyarakat — LaporWarga Tarakan |
+| Judul | Sistem Pengaduan dan Tindak Lanjut Masyarakat — LaporCuy Tarakan |
 | Masalah utama | Pesan pribadi menyulitkan pelacakan status dan penanggung jawab pengaduan warga. |
 | Pemangku kepentingan | Warga, petugas, administrator kelurahan; dosen/penguji sebagai evaluator. |
 | Tujuan | Mencatat pengaduan, menugaskan petugas, melacak status/riwayat, dan melihat rekap. |

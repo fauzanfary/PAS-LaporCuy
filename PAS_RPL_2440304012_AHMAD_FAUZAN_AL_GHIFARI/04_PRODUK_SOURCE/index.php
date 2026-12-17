@@ -9,6 +9,7 @@ if (isset($_SESSION['user'])) {
 
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    verify_csrf_token();
     $username = trim($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
     $stmt = $pdo->prepare('SELECT * FROM users WHERE username = ?');
@@ -16,6 +17,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $user = $stmt->fetch();
 
     if ($user && password_verify($password, $user['password_hash'])) {
+        session_regenerate_id(true);
+        unset($_SESSION['csrf_token']);
         $_SESSION['user'] = [
             'id' => (int) $user['id'],
             'nama' => $user['nama'],
@@ -32,16 +35,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Login - LaporWarga Tarakan</title>
+    <title>Masuk - LaporCuy Tarakan</title>
     <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <main class="login-page">
     <section class="login-card">
         <div class="login-intro">
-            <span class="login-mark" aria-hidden="true">LW</span>
-            <p class="login-kicker">LAYANAN WARGA TARAKAN</p>
-            <h1>LaporWarga</h1>
+            <img class="login-logo" src="assets/img/logo-laporcuy-dark.png" alt="LaporCuy">
             <p class="login-description">Sampaikan pengaduan dengan mudah, pantau prosesnya, dan lihat tindak lanjutnya secara transparan.</p>
             <div class="login-promise"><span aria-hidden="true">✓</span> Setiap laporan memiliki nomor tiket dan riwayat.</div>
         </div>
@@ -53,13 +54,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div class="alert-error" role="alert"><?= e($error) ?></div>
             <?php endif; ?>
             <form method="POST" class="app-form login-form">
+                <input type="hidden" name="csrf_token" value="<?= e(generate_csrf_token()) ?>">
                 <label for="username">Username</label>
                 <input id="username" type="text" name="username" autocomplete="username" required autofocus value="<?= e($_POST['username'] ?? '') ?>" placeholder="Masukkan username">
                 <label for="password">Password</label>
                 <input id="password" type="password" name="password" autocomplete="current-password" required placeholder="Masukkan password">
                 <button type="submit" class="app-button login-submit">Masuk ke Dashboard <span aria-hidden="true">→</span></button>
             </form>
-            <p class="login-footnote">LaporWarga Tarakan <span>·</span> Sistem Pengaduan dan Tindak Lanjut Masyarakat</p>
+            <p class="login-footnote">LaporCuy Tarakan <span>·</span> Sistem Pengaduan dan Tindak Lanjut Masyarakat</p>
         </div>
     </section>
 </main>

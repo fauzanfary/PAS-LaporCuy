@@ -18,15 +18,15 @@ $complaints = $stmt->fetchAll();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Dashboard Warga - LaporWarga Tarakan</title>
+    <title>Dashboard Warga - LaporCuy Tarakan</title>
     <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 <div class="app-shell">
 <header class="app-header">
-    <a class="app-brand" href="dashboard.php"><span class="app-brand-mark">LW</span><span><strong>LaporWarga</strong><small>Tarakan · Portal Warga</small></span></a>
+    <a class="app-brand" href="dashboard.php" aria-label="LaporCuy, portal warga"><img class="app-logo" src="../assets/img/logo-laporcuy-light.png" alt="LaporCuy"></a>
     <nav class="app-header-actions" aria-label="Navigasi utama">
-        <span class="app-welcome">Halo, <strong><?= e($_SESSION['user']['nama']) ?></strong></span>
+        <span class="app-account"><span class="app-welcome"><small>Masuk sebagai</small><strong><?= e($_SESSION['user']['nama']) ?></strong></span><span class="app-avatar" aria-hidden="true"><?= e(strtoupper(substr($_SESSION['user']['nama'], 0, 1))) ?></span></span>
         <a class="app-button app-button-small" href="buat_aduan.php">＋ Buat Pengaduan</a>
         <a class="app-logout" href="../logout.php">Keluar</a>
     </nav>
@@ -59,7 +59,7 @@ $complaints = $stmt->fetchAll();
             </tbody>
         </table></div>
     </section>
-    <footer class="app-footer">LaporWarga Tarakan <span>·</span> Layanan Pengaduan Masyarakat</footer>
+    <footer class="app-footer">LaporCuy Tarakan <span>·</span> Layanan Pengaduan Masyarakat</footer>
 </main>
 </div>
 </body>

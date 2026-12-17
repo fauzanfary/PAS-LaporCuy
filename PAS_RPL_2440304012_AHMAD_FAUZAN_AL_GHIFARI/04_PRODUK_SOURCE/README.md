@@ -1,11 +1,21 @@
-# Source Produk
+# Source Aplikasi LaporCuy Tarakan
 
-Folder ini berisi snapshot source aplikasi yang disalin dari root repository:
+Folder ini adalah program yang dijalankan oleh dosen.
 
-- `admin/`, `petugas/`, `warga/`
-- `assets/`, `config/`, `includes/`, `uploads/bukti/`
-- `database.sql`, `index.php`, `logout.php`, `seed_users.php`
+## Cara menjalankan
 
-Jalankan `php -l` terhadap file PHP setelah mengekstrak/menyalin source. Untuk Laragon, letakkan **isi folder ini** ke `C:\laragon\www\laporwarga-tarakan`, impor `database.sql`, sesuaikan `config/db.php`, jalankan seeder satu kali, lalu akses `http://localhost/laporwarga-tarakan/`. Petunjuk proyek lengkap juga ada di `README.md` root repository.
+1. Salin isi folder ini ke `C:\laragon\www\laporwarga-tarakan`.
+2. Nyalakan Apache dan MySQL di Laragon.
+3. Impor `database.sql` melalui phpMyAdmin.
+4. Buka `http://localhost/laporwarga-tarakan/`.
+5. Buka `seed_users.php` satu kali untuk membuat akun demo.
 
-**Kredensial seeder hanya untuk demo lokal.** Ganti setelah login pertama dan jangan publikasikan database berisi data nyata. Snapshot source perlu disinkronkan ulang setelah perubahan kode sebelum finalisasi pengumpulan.
+Untuk membuat akun warga baru, buka `register.php`. Akun petugas dan admin dibuat melalui menu admin.
+
+## Akun demo
+
+- Admin: `admin` / `admin123`
+- Petugas: `petugas1` / `petugas123`
+- Warga: `warga1` / `warga123`
+
+Gunakan akun tersebut hanya untuk demo lokal.

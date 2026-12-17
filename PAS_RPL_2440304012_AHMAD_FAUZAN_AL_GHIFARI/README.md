@@ -1,49 +1,46 @@
-# Paket PAS RPL — LaporWarga Tarakan
+# Paket PAS RPL — LaporCuy Tarakan
 
-**Judul:** Sistem Pengaduan dan Tindak Lanjut Masyarakat
+## Tentang aplikasi
 
-**Mahasiswa:** Ahmad Fauzan Al Ghifari — 2440304012
+LaporCuy Tarakan adalah aplikasi web untuk menerima pengaduan warga dan mencatat tindak lanjutnya.
 
-**Program Studi:** S1 Teknik Komputer, Fakultas Teknik, Universitas Borneo Tarakan
-
-**Mata Kuliah:** Rekayasa Perangkat Lunak (26TJ453025)
-
-**Dosen Pengampu:** Kharis Hudaiby Hanif, S.Pd., M.Kom.
-
-## Isi paket
+## Isi folder
 
 | Folder | Isi |
 |---|---|
-| `01_LAPORAN/` | Laporan Bab I–VII dan indeks Lampiran A–I |
-| `02_REQUIREMENT/` | Kebutuhan, kriteria penerimaan, dan matriks keterlacakan |
-| `03_UML_ARSITEKTUR/` | Sumber empat diagram Mermaid yang dapat dirender |
-| `04_PRODUK_SOURCE/` | Snapshot kode aplikasi, skema, dan petunjuk instalasi |
-| `05_TEST_EVIDENCE/` | Kasus uji dan status hasil yang jujur |
-| `06_RISK_MAINTENANCE/` | Risk Register dan CR-01 beserta rencana regresi |
-| `07_GIT_EVIDENCE/` | Riwayat commit dan log kontribusi untuk diverifikasi |
-| `08_PRESENTASI/` | Alur presentasi dan demo |
-| `09_REFLEKSI/` | Panduan refleksi individu 300–500 kata |
+| `01_LAPORAN` | Laporan, diagram, dan gambar implementasi |
+| `02_REQUIREMENT` | Kebutuhan sistem dan traceability |
+| `03_UML_ARSITEKTUR` | Diagram sistem |
+| `04_PRODUK_SOURCE` | Program PHP yang bisa dijalankan di Laragon |
+| `05_TEST_EVIDENCE` | Test case dan hasil pengujian |
+| `06_RISK_MAINTENANCE` | Risiko dan perubahan program |
+| `07_GIT_EVIDENCE` | Catatan Git |
+| `08_PRESENTASI` | PDF presentasi dan naskah video |
+| `09_REFLEKSI` | Panduan refleksi |
 
-## Menjalankan
+## Cara menjalankan program
 
-Lihat [README proyek](../README.md) untuk langkah Laragon, impor database, konfigurasi PDO, dan akun demo awal. Snapshot yang dapat dipindahkan untuk pengumpulan berada di `04_PRODUK_SOURCE/`; ekstrak isi folder tersebut sebagai isi direktori proyek Laragon bernama `laporwarga-tarakan` agar rute `/laporwarga-tarakan` tetap sesuai.
+1. Salin isi folder `04_PRODUK_SOURCE` ke `C:\laragon\www\laporwarga-tarakan`.
+2. Jalankan Apache dan MySQL di Laragon.
+3. Impor `04_PRODUK_SOURCE/database.sql` ke phpMyAdmin.
+4. Buka `http://localhost/laporwarga-tarakan/`.
+5. Buka `http://localhost/laporwarga-tarakan/seed_users.php` satu kali.
 
-## Status bukti dan integritas
+## Akun demo
 
-- Pemeriksaan sintaks PHP 7.4 untuk seluruh source dan snapshot aplikasi telah dijalankan dan lulus.
-- Database proyek diinisialisasi pada MySQL 5.7.33 lokal. Smoke test HTTP terbatas mencakup 10 ID kasus uji: tujuh lulus untuk seluruh skenario yang dijalankan dan tiga lulus sebagian. Cakupan termasuk login tiga role, penolakan akses, pembuatan tiket, assignment, penutupan tiket, pembatasan kepemilikan, dan pengukuran waktu dashboard.
-- Lima ID test case masih **Belum diuji**; lihat [Test Case](05_TEST_EVIDENCE/Test_Case.md) dan [Hasil Uji](05_TEST_EVIDENCE/Hasil_Uji_Smoke.md) untuk cakupan dan batasan.
-- Belum ada tangkapan layar atau hasil demo visual yang diklaim. Tambahkan bukti asli setelah menjalankan pengujian browser.
-- Refleksi harus ditulis dan diverifikasi oleh mahasiswa sendiri berdasarkan pengalaman nyata.
-- Tinjau konsistensi diagram, requirement, kode, hasil uji, identitas, referensi, dan kontribusi sebelum dikumpulkan.
-- Bantuan AI digunakan dalam pengerjaan kode/dokumentasi; ikuti arahan dosen untuk pengungkapan penggunaan AI dan pastikan Anda memahami semua artefak.
+| Peran | Username | Password |
+|---|---|---|
+| Admin | `admin` | `admin123` |
+| Petugas | `petugas1` | `petugas123` |
+| Warga | `warga1` | `warga123` |
 
-## Checklist sebelum mengumpulkan
+Warga dapat membuat akun sendiri melalui `register.php`. Akun petugas dan admin dibuat oleh admin.
 
-- [ ] Jalankan aplikasi dan database dari salinan final.
-- [ ] Isi hasil aktual dan bukti setiap test case setelah menjalankan pengujian.
-- [ ] Render/periksa diagram dan pastikan sesuai dengan implementasi final.
-- [ ] Verifikasi nama, NPM, dosen, tanggal, referensi, dan commit dengan bukti Anda.
-- [ ] Lengkapi refleksi 300–500 kata dengan pengalaman pribadi.
-- [ ] Ambil tangkapan layar asli tanpa menyuntingnya agar tampak seperti hasil lain.
-- [ ] Uji ulang regresi CR-01 dan catat PASS/FAIL beserta bukti aktual.
+## Urutan demo
+
+1. Masuk sebagai warga dan buat pengaduan.
+2. Masuk sebagai admin dan tugaskan pengaduan kepada petugas.
+3. Masuk sebagai petugas dan beri tindak lanjut.
+4. Kembali sebagai warga untuk melihat status dan tanggapan.
+
+Data di paket ini adalah data demo. Jangan memakai password demo untuk server publik.
