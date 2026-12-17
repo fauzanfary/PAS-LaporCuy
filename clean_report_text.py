@@ -18,6 +18,8 @@ for paragraph in doc.paragraphs:
 for table in doc.tables:
     for row in table.rows:
         for cell in row.cells:
+            if clean(cell.text) != cell.text:
+                cell.text = clean(cell.text)
             for paragraph in cell.paragraphs:
                 for run in paragraph.runs:
                     run.text = clean(run.text)
